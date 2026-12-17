@@ -1,4 +1,4 @@
-//! A toy process whose memory layout keeps changing, for trying out memscope.
+//! A toy process whose memory layout keeps changing, for trying out mempeek.
 //!
 //! ```sh
 //! cargo run --example churn

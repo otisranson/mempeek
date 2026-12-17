@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>memscope</title>
+<title>mempeek</title>
 <style>
   :root {
     --bg: #0e1116; --panel: #161b22; --line: #262c36; --text: #d6dde6; --dim: #7d8794;
@@ -93,7 +93,7 @@
 </head>
 <body>
 <header>
-  <h1>memscope</h1>
+  <h1>mempeek</h1>
   <div class="status"><span class="dot" id="dot"></span><span id="status">idle</span></div>
   <div class="spacer"></div>
   <label class="status">every
@@ -157,7 +157,7 @@ function renderProcs() {
   $("procs").innerHTML = procs
     .filter((p) => !q || p.comm.toLowerCase().includes(q) || String(p.pid).startsWith(q))
     .map((p) => `<div class="proc${p.pid === selected ? " sel" : ""}${p.readable ? "" : " locked"}"
-        data-pid="${p.pid}" title="${p.readable ? "" : "Not readable: run memscope as this user or as root"}">
+        data-pid="${p.pid}" title="${p.readable ? "" : "Not readable: run mempeek as this user or as root"}">
         <span class="pid">${p.pid}</span><span class="name">${p.readable ? "" : "🔒 "}${esc(p.comm)}</span>
         <span class="rss">${bytes(p.rss_kb * 1024)}</span></div>`)
     .join("");

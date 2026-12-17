@@ -69,7 +69,7 @@ impl IntoResponse for ApiError {
             io::ErrorKind::NotFound => (StatusCode::NOT_FOUND, "no such process".to_owned()),
             io::ErrorKind::PermissionDenied => (
                 StatusCode::FORBIDDEN,
-                "permission denied: run memscope as the process owner or as root".to_owned(),
+                "permission denied: run mempeek as the process owner or as root".to_owned(),
             ),
             _ => (StatusCode::INTERNAL_SERVER_ERROR, self.0.to_string()),
         };

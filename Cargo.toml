@@ -1,11 +1,11 @@
 [package]
-name = "memscope"
+name = "mempeek"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Watch a Linux process's virtual address space (stack, heap, mappings) live in your browser"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/otisranson/memscope"
+repository = "https://github.com/otisranson/mempeek"
 readme = "README.md"
 keywords = ["memory", "procfs", "visualization", "linux", "debugging"]
 categories = ["development-tools::debugging", "visualization", "command-line-utilities"]

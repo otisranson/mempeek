@@ -1,15 +1,15 @@
-# memscope
+# mempeek
 
-[![CI](https://github.com/otisranson/memscope/actions/workflows/ci.yml/badge.svg)](https://github.com/otisranson/memscope/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/otisranson/memscope?sort=semver)](https://github.com/otisranson/memscope/releases)
+[![CI](https://github.com/otisranson/mempeek/actions/workflows/ci.yml/badge.svg)](https://github.com/otisranson/mempeek/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/otisranson/mempeek?sort=semver)](https://github.com/otisranson/mempeek/releases)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 ![Platform: Linux](https://img.shields.io/badge/platform-linux-lightgrey.svg)
 
 Watch a Linux process's virtual address space, including its stack, heap, binary, shared libraries and anonymous mappings, update live in your browser.
 
-memscope is a small Rust web service ([axum](https://github.com/tokio-rs/axum)). It reads `/proc/<pid>/smaps`, classifies every mapping, and streams snapshots to a single-page UI over Server-Sent Events.
+mempeek is a small Rust web service ([axum](https://github.com/tokio-rs/axum)). It reads `/proc/<pid>/smaps`, classifies every mapping, and streams snapshots to a single-page UI over Server-Sent Events.
 
-![memscope watching the bundled churn example](docs/screenshot.png)
+![mempeek watching the bundled churn example](docs/screenshot.png)
 
 ## Features
 
@@ -23,10 +23,10 @@ memscope is a small Rust web service ([axum](https://github.com/tokio-rs/axum)).
 ## Quick start
 
 ```sh
-git clone https://github.com/otisranson/memscope
-cd memscope
+git clone https://github.com/otisranson/mempeek
+cd mempeek
 cargo run --release
-# → memscope listening on http://127.0.0.1:7878
+# → mempeek listening on http://127.0.0.1:7878
 ```
 
 Open <http://127.0.0.1:7878> and pick a process. Need something that moves? In another terminal, run:
@@ -37,14 +37,14 @@ cargo run --release --example churn
 
 It grows and frees heap memory and spawns short-lived threads, so the map changes every second.
 
-Prebuilt static binaries for x86_64 and aarch64 Linux are attached to each [release](https://github.com/otisranson/memscope/releases).
+Prebuilt static binaries for x86_64 and aarch64 Linux are attached to each [release](https://github.com/otisranson/mempeek/releases).
 
 ### Options
 
 ```
-memscope [OPTIONS]
+mempeek [OPTIONS]
 
-  -b, --bind <ADDR>             Address to listen on [env: MEMSCOPE_BIND] [default: 127.0.0.1:7878]
+  -b, --bind <ADDR>             Address to listen on [env: MEMPEEK_BIND] [default: 127.0.0.1:7878]
   -i, --interval-ms <MS>        Default refresh interval for live streams [default: 500]
 ```
 
@@ -55,12 +55,12 @@ Set `RUST_LOG=debug` for more log output.
 The kernel only shows a process's memory map to callers with ptrace-read access to it. In practice, that means processes running as your own user (setuid and other non-dumpable processes are excluded). To inspect everything, run as root or grant the capability:
 
 ```sh
-sudo setcap cap_sys_ptrace+ep target/release/memscope
+sudo setcap cap_sys_ptrace+ep target/release/mempeek
 ```
 
 ## Security
 
-A process's memory map reveals where its code and data live, which defeats ASLR. memscope binds to `127.0.0.1` by default and has no authentication. Don't expose it on a network you don't trust. If you bind to a non-loopback address, it logs a warning.
+A process's memory map reveals where its code and data live, which defeats ASLR. mempeek binds to `127.0.0.1` by default and has no authentication. Don't expose it on a network you don't trust. If you bind to a non-loopback address, it logs a warning.
 
 ## API
 

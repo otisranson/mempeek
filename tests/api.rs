@@ -3,7 +3,7 @@ use axum::http::{Request, StatusCode};
 use http_body_util::BodyExt;
 use tower::ServiceExt;
 
-use memscope::{AppState, router};
+use mempeek::{AppState, router};
 
 async fn get(uri: &str) -> (StatusCode, Vec<u8>) {
     let res = router(AppState::default())
@@ -34,7 +34,7 @@ async fn serves_the_ui() {
     assert!(
         String::from_utf8(body)
             .unwrap()
-            .contains("<title>memscope</title>")
+            .contains("<title>mempeek</title>")
     );
 }
 
